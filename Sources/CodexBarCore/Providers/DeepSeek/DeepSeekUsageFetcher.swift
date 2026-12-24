@@ -265,6 +265,7 @@ public struct DeepSeekUsageSnapshot: Sendable {
 public enum DeepSeekUsageError: LocalizedError, Sendable, Equatable {
     case missingCredentials
     case invalidPlatformToken
+    case profileSelectionRequired
     case networkError(String)
     case apiError(String)
     case parseFailed(String)
@@ -275,6 +276,8 @@ public enum DeepSeekUsageError: LocalizedError, Sendable, Equatable {
             "Missing DeepSeek API key."
         case .invalidPlatformToken:
             "DeepSeek Platform session is missing or expired."
+        case .profileSelectionRequired:
+            "Select a DeepSeek browser profile in Settings or set DEEPSEEK_API_KEY."
         case let .networkError(message):
             "DeepSeek network error: \(message)"
         case let .apiError(message):
@@ -410,6 +413,7 @@ public struct DeepSeekUsageFetcher: Sendable {
         switch error {
         case .missingCredentials: return "missing_credentials"
         case .invalidPlatformToken: return "platform_auth"
+        case .profileSelectionRequired: return "profile_selection_required"
         case .networkError: return "network"
         case .apiError: return "api"
         case .parseFailed: return "parse"
